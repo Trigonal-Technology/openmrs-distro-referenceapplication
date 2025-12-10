@@ -34,6 +34,9 @@
     "defaultFacilityUrl": ""
   },
   "@openmrs/esm-styleguide": {
-    "Brand color #1": "#005d5d"
+    "Brand color #1": "#4A99D2",
+    "Brand color #2": "#3c7abd",
+    "Brand color #3": "#4A99D2"
   }
+ 
 }

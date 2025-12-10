@@ -11,6 +11,11 @@ ARG MVN_ARGS="install"
 COPY pom.xml ./
 COPY distro ./distro/
 
+# COPY .//openmrs-module-radiologyapp /openmrs_distro/custom-modules/radiologyapp/
+
+# Install the custom module inside the Docker container
+# RUN mvn install -f /openmrs_distro/custom-modules/radiologyapp/pom.xml
+
 # Build the distro, but only deploy from the amd64 build
 RUN --mount=type=secret,id=m2settings,target=/usr/share/maven/ref/settings-docker.xml if [[ "$MVN_ARGS" != "deploy" || "$(arch)" = "x86_64" ]]; then mvn $MVN_ARGS_SETTINGS $MVN_ARGS; else mvn $MVN_ARGS_SETTINGS install; fi
 
@@ -19,6 +24,7 @@ RUN cp /openmrs_distro/distro/target/sdk-distro/web/openmrs.war /openmrs/distrib
 RUN cp /openmrs_distro/distro/target/sdk-distro/web/openmrs-distro.properties /openmrs/distribution/
 RUN cp -R /openmrs_distro/distro/target/sdk-distro/web/modules /openmrs/distribution/openmrs_modules
 RUN cp -R /openmrs_distro/distro/target/sdk-distro/web/owa /openmrs/distribution/openmrs_owas
+RUN cp -R distro/target/sdk-distro/web/modules/radiologyapp-1.6.0.11-SNAPSHOT.omod /openmrs/distribution/openmrs_modules
 
 # Clean up after copying needed artifacts
 RUN mvn $MVN_ARGS_SETTINGS clean
